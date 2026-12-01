@@ -7,9 +7,9 @@ try
     var result = 10 / divisor;
     Console.WriteLine($"Result: {result}");
 }
-catch (DivideByZeroException ex)
+catch (DivideByZeroException)
 {
-    Console.WriteLine($"Run-time error: {ex.Message}");
+    Console.WriteLine("Run-time error: division by zero");
 }
 
 Console.WriteLine("Step 3: program finished");

@@ -34,7 +34,7 @@ Each module section has these fields:
 - **SecLog end state:** `website/examples/m00/l05/seclog-profile-solution.cs` – prints a project profile of 8 lines (purpose, language, platform, variant, version, end of support, execution model).
 - **Notes for later modules:**
   - `how-this-course-works.mdx` is not a lesson. No later module depends on it.
-  - `m00-l05/statements-before-error.cs` uses `var`, `10 / divisor`, `$"…"`, `try`/`catch (DivideByZeroException ex)` and `ex.Message`. The Forward notes name `var`, division, interpolation, `try`/`catch` and Exceptions, but not `DivideByZeroException` and `ex.Message`.
+  - `m00-l05/statements-before-error.cs` uses `var`, `10 / divisor`, `$"…"`, `try`/`catch (DivideByZeroException)`. The catch prints a fixed text (no `ex.Message`), so the quiz output is predictable. The Forward notes name `var`, division, interpolation, `try`/`catch` and Exceptions, but not `DivideByZeroException`.
 
 ## M1 Erste Programme, Variablen, Typen
 
