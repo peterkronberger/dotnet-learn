@@ -5,6 +5,7 @@ import Translate, {translate} from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import InlineCode from './InlineCode';
 import ReviewSession from './ReviewSession';
+import {REVIEW_SESSION_MAX_QUESTIONS} from '@site/src/lib/progress/config';
 import {formatDate, formatWeekday} from './format';
 import styles from './styles.module.css';
 
@@ -179,6 +180,17 @@ function ReviewCard({data, onStart, className}) {
           </button>
         </div>
       )}
+      {count > REVIEW_SESSION_MAX_QUESTIONS && (
+        <p className={styles.mutedSmall}>
+          {translate(
+            {
+              id: 'lernstand.review.limit',
+              message: 'Eine Wiederholung hat höchstens {max} Fragen. Starte sie mehrmals, um mehr zu wiederholen.',
+            },
+            {max: REVIEW_SESSION_MAX_QUESTIONS},
+          )}
+        </p>
+      )}
       {after && <p className={styles.mutedSmall}>{after}</p>}
     </article>
   );
@@ -197,7 +209,7 @@ export default function Today({data}) {
   return (
     <div className={clsx(styles.todayGrid, reviewFirst && styles.todayGridReviewFirst)}>
       <NextLessonCard data={data} className={reviewFirst ? styles.card : accent} />
-      <ReviewCard data={data} onStart={() => setSession(data.due)} className={reviewFirst ? accent : styles.card} />
+      <ReviewCard data={data} onStart={() => setSession(data.due.slice(0, REVIEW_SESSION_MAX_QUESTIONS))} className={reviewFirst ? accent : styles.card} />
     </div>
   );
 }
