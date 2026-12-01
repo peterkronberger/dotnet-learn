@@ -16,6 +16,9 @@ export const PLACEMENT_VIA = 'placement';
 export const MODULE_KEY_PATTERN = /^[a-z0-9]+$/;
 export const MAX_MODULE_KEY_LENGTH = 20;
 
+// Maximum number of questions in one review session; the rest stays due for the next run.
+export const REVIEW_SESSION_MAX_QUESTIONS = 20; // a decision, not an empirical value
+
 // Review reminder on lesson pages (see reviewReminder in leitner.js).
 export const REMINDER_AFTER_DAYS = 2; // a decision, not an empirical value
 export const REMINDER_MIN_DUE = 1; // a decision, not an empirical value
